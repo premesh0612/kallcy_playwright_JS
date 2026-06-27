@@ -1,0 +1,22 @@
+{
+  "name": "kallcy_playwright_pom",
+  "version": "1.0.0",
+  "description": "Playwright POM framework for Kallcy accounting app",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.0.1"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
