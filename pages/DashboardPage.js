@@ -1,44 +1,84 @@
 const { expect } = require('@playwright/test');
 
 class DashboardPage {
-  /**
-   * @param {import('@playwright/test').Page} page
-   */
-  constructor(page) {
-    this.page = page;
+    constructor(page) {
+        this.page = page;
 
-    // Locators
-    this.profileDropdown = page.locator('li.dropdown-user').first();
-    this.logoutLink      = page.locator('a[href*="site/logout"]').first();
-  }
+        
+        this.financialYear = page.locator('(//a[@id="financial-flag"])[2]');
+        this.year2025_26 = page.locator('//a[@id="81"]');
+        this.year2026_27 = page.locator('//a[@id="121"]');
 
-  async verifyOnDashboard() {
-    await expect(this.page).toHaveURL(/Dashboard/, { timeout: 30000 });
-  }
+        
+        this.profileMenu = page.locator('li.dropdown-user > a');
+        this.logoutButton = page.getByRole('link', { name: /Logout/i });
+    }
 
-  async waitForFullLoad() {
-    await this.page.waitForLoadState('load');
-  }
+    async verifyDashboardLoaded() {
 
-  async openProfileMenu() {
-    await expect(this.profileDropdown).toBeVisible();
-    await this.profileDropdown.click({ force: true });
-    await this.page.waitForTimeout(1000);
-  }
+        await this.page.waitForLoadState('domcontentloaded');
 
-  async clickLogout() {
-    await expect(this.logoutLink).toHaveCount(1);
-    await this.logoutLink.click({ force: true });
-  }
+        
+        try {
+            await this.page.waitForLoadState('networkidle', {
+                timeout: 10000
+            });
+        } catch (e) {
+            
+        }
 
-  async logout() {
-    await this.openProfileMenu();
-    await this.clickLogout();
-  }
+        await expect(this.financialYear).toBeVisible({
+            timeout: 30000
+        });
+    }
 
-  async verifyLoggedOut() {
-    await expect(this.page).toHaveURL(/login|logout/i, { timeout: 30000 });
-  }
+    async selectFinancialYear2025_26() {
+
+        await this.verifyDashboardLoaded();
+
+        await this.financialYear.click();
+
+        await expect(this.year2025_26).toBeVisible({
+            timeout: 10000
+        });
+
+        await this.year2025_26.click();
+
+        await this.page.waitForLoadState('domcontentloaded');
+    }
+
+    async selectFinancialYear2026_27() {
+
+        await this.verifyDashboardLoaded();
+
+        await this.financialYear.click();
+
+        await expect(this.year2026_27).toBeVisible({
+            timeout: 10000
+        });
+
+        await this.year2026_27.click();
+
+        await this.page.waitForLoadState('domcontentloaded');
+    }
+
+    async logout() {
+
+        await this.profileMenu.click();
+
+        await this.logoutButton.waitFor({
+            state: 'visible',
+            timeout: 30000
+        });
+
+        await this.logoutButton.click();
+
+        await expect(this.page).toHaveURL(/login/);
+    }
+
+    async verifyLoggedOut() {
+        await expect(this.page).toHaveURL(/login/);
+    }
 }
 
 module.exports = { DashboardPage };

@@ -7,7 +7,7 @@ class ForgotPasswordPage {
   constructor(page) {
     this.page = page;
 
-    // Locators
+    
     this.emailInput           = page.locator('#emailaddress');
     this.resetPasswordButton  = page.getByRole('button', { name: 'Reset Password' });
     this.activationLinkLabel  = page.locator('#activatationLinkId');

@@ -7,7 +7,7 @@ class RegisterPage {
   constructor(page) {
     this.page = page;
 
-    // Locators
+   
     this.nameInput            = page.getByRole('textbox', { name: 'Name' });
     this.emailInput           = page.locator('#user_email_id');
     this.passwordInput        = page.getByRole('textbox', { name: 'Password', exact: true });
@@ -26,7 +26,7 @@ class RegisterPage {
     await this.passwordInput.click();
     await this.passwordInput.fill(password);
 
-    // Must click the Confirm Password field to focus it before typing
+    
     await this.page.getByRole('textbox', { name: 'Confirm Password' }).click();
     await this.confirmPasswordInput.pressSequentially(confirmPassword);
   }

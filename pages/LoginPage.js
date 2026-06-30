@@ -7,7 +7,7 @@ class LoginPage {
   constructor(page) {
     this.page = page;
 
-    // Locators
+    
     this.usernameInput    = page.locator('#user-name');
     this.passwordInput    = page.locator('#id_password');
     this.rememberMeBox    = page.getByRole('checkbox', { name: 'Remember me' });
@@ -18,7 +18,7 @@ class LoginPage {
   }
 
   async goto() {
-    await this.page.goto('https://accounting.kallcy.com/', {
+    await this.page.goto('https://books.kallcy.com/login', {
       waitUntil: 'domcontentloaded',
       timeout: 60000,
     });

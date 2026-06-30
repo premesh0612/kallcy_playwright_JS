@@ -5,7 +5,7 @@ class OtpLoginPage {
   constructor(page) {
     this.page = page;
 
-    // Locators
+    
     this.emailInput   = page.getByRole('textbox', { name: 'Enter your email' });
     this.sendOtpButton = page.getByRole('button', { name: 'Send OTP' });
   }
